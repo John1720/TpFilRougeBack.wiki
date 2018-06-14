@@ -3,6 +3,42 @@ Welcome to the TpFilRougeBack wiki!
 1. Database Creation
 
 
+
+1.1 Catalog Table Creation
+
+CREATE TABLE `products` (
+  `id` bigint(20) NOT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `url` varchar(255) DEFAULT NULL,
+  `price` float DEFAULT NULL,
+  `tva` float DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+ALTER TABLE `products`
+  ADD PRIMARY KEY (`id`);
+
+ALTER TABLE `products`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
+
+1.2 Cart's Items Table Creation
+
+CREATE TABLE `cart` (
+  `id` bigint(20) NOT NULL,
+  `cart_id` int(11) DEFAULT NULL,
+  `product_id` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+1.3 Cart's Detailed Items View Creation 
+
+CREATE TABLE `cart_view` (
+`cart_item_id` bigint(20)
+,`product_id` bigint(20)
+,`title` varchar(255)
+,`url` varchar(255)
+,`price` float
+,`tva` float
+);
+
 1.4 Catalog Records 
 INSERT INTO products
 ( `url`, `title`, `price`, `tva` )
